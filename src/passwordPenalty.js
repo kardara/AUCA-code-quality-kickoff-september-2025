@@ -6,26 +6,15 @@
  * @returns {number}
  */
 export default function penaltyPoints(password) {
-  if (typeof password !== "string") return 0
-
-  let passwordPoints = 0;
-  let simiralLettersCount = 1;
-
-  const passWordLength = password.length
-
-  for (let i = 1; i < passWordLength; i++) {
-    const CURRENT_CHARACTER = password[i]
-    const PREVIOUS_CHARACTER = password[i - 1]
-
-    if (CURRENT_CHARACTER === PREVIOUS_CHARACTER) {
-      simiralLettersCount++;
-      continue
+  const password = String(password);
+  let points = 0;
+  let streak = 1;
+  for (i = 1; i < password.length; i++) {
+    if (password[i] === password[i - 1]) {
+      streak++;
     }
 
-    if (simiralLettersCount === 2) passwordPoints += 1;
-    if (simiralLettersCount >= 3) passwordPoints += 2;
-    simiralLettersCount = 1;
-
+    if (streak == 2) points += streak;
   }
-  return passwordPoints;
+  return points;
 }
